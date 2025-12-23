@@ -39,10 +39,10 @@ def render_history() -> None:
 def render_message_bubble(role: str, content: str) -> None:
     """Render a single message as a left/right bubble, like a chat app."""
     is_user = role == "user"
-    safe_html = html.escape(str(content)).replace("\n", "<br>")
-
     if is_user:
-        # User messages on the right
+        # User messages on the right, simple HTML bubble
+        safe_html = html.escape(str(content)).replace("\n", "<br>")
+
         col_left, col_right = st.columns([0.2, 0.8])
         with col_right:
             st.markdown(
@@ -56,19 +56,10 @@ def render_message_bubble(role: str, content: str) -> None:
                 unsafe_allow_html=True,
             )
     else:
-        # Agent messages on the left
+        # Agent messages on the left, rendered as proper Markdown (headings, lists, etc.)
         col_left, col_right = st.columns([0.8, 0.2])
         with col_left:
-            st.markdown(
-                f"""
-                <div style="background-color:#3b3b3f;color:#FFFFFF;padding:8px 12px;border-radius:12px;
-                            margin:4px 0;max-width:100%;text-align:left;
-                            box-shadow:0 1px 1px rgba(0,0,0,0.05);">
-                    {safe_html}
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+            st.markdown(str(content))
 
 
 def run_agent(current_chat: dict, user_input: str) -> str:
@@ -105,7 +96,7 @@ def run_agent(current_chat: dict, user_input: str) -> str:
 def main() -> None:
     st.set_page_config(page_title="Data Analyzer Agent", page_icon="📊", layout="wide")
 
-    st.title("Data Analyzer Agent (Streamlit)")
+    st.title("Data Analyzer")
     st.markdown(
         """
         Ask questions about your data model, semantic context, or graph
