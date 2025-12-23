@@ -1,0 +1,10 @@
+cocoindex
+pbixray
+pandas
+qdrant-client
+neo4j
+fastapi
+uvicorn[standard]
+httpx
+pydantic
+pydantic-ai
